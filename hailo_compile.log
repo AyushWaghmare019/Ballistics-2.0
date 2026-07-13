@@ -1,0 +1,467 @@
+nohup: ignoring input
+[info] No GPU chosen, Selected GPU 0
+[36m<Hailo Model Zoo INFO> Start run for network yolov8n ...[0m
+[36m<Hailo Model Zoo INFO> Initializing the hailo8 runner...[0m
+[info] Translation started on ONNX model yolov8n
+[info] Restored ONNX model yolov8n (completion time: 00:00:00.14)
+[info] Extracted ONNXRuntime meta-data for Hailo model (completion time: 00:00:00.30)
+[info] Start nodes mapped from original model: 'images': 'yolov8n/input_layer1'.
+[info] End nodes mapped from original model: '/model.22/cv2.0/cv2.0.2/Conv', '/model.22/cv3.0/cv3.0.2/Conv', '/model.22/cv2.1/cv2.1.2/Conv', '/model.22/cv3.1/cv3.1.2/Conv', '/model.22/cv2.2/cv2.2.2/Conv', '/model.22/cv3.2/cv3.2.2/Conv'.
+[info] Translation completed on ONNX model yolov8n (completion time: 00:00:00.71)
+[info] Saved HAR to: /home/jovyan/nas-data/football_detector/yolov8n.har
+[36m<Hailo Model Zoo INFO> Preparing calibration data...[0m
+[info] Loading model script commands to yolov8n from hailo_cfg/yolov8n.alls
+[info] Found model with 3 input channels, using real RGB images for calibration instead of sampling random data.
+[info] Starting Model Optimization
+[warning] Reducing optimization level to 1 (the accuracy won't be optimized and compression won't be used) because there's less data than the recommended amount (1024)
+[info] Model received quantization params from the hn
+[info] MatmulDecompose skipped
+[info] Starting Mixed Precision
+[info] Model Optimization Algorithm Mixed Precision is done (completion time is 00:00:00.44)
+[info] LayerNorm Decomposition skipped
+[info] Starting Statistics Collector
+[info] Using dataset with 64 entries for calibration
+Calibration:   0%|                                 | 0/64 [00:00<?, ?entries/s]Calibration:  12%|███▏                     | 8/64 [00:10<01:10,  1.25s/entries]Calibration:  38%|█████████               | 24/64 [00:10<00:13,  3.03entries/s]Calibration:  62%|███████████████         | 40/64 [00:10<00:03,  6.11entries/s]Calibration:  88%|█████████████████████   | 56/64 [00:10<00:00, 10.31entries/s]Calibration: 100%|████████████████████████| 64/64 [00:10<00:00, 10.31entries/s]Calibration: 100%|████████████████████████| 64/64 [00:10<00:00,  6.16entries/s]
+[info] Model Optimization Algorithm Statistics Collector is done (completion time is 00:00:10.99)
+[info] Starting Fix zp_comp Encoding
+[info] Model Optimization Algorithm Fix zp_comp Encoding is done (completion time is 00:00:00.00)
+[info] Matmul Equalization skipped
+[info] Starting MatmulDecomposeFix
+[info] Model Optimization Algorithm MatmulDecomposeFix is done (completion time is 00:00:00.00)
+[info] Finetune encoding skipped
+[info] Starting Bias Correction
+[info] The algorithm Bias Correction will use up to 1.15 GB of storage space
+[info] Using dataset with 64 entries for Bias Correction
+Bias Correction:   0%|                              | 0/73 [00:00<?, ?blocks/s]Bias Correction:   0%| | 0/73 [00:00<?, ?blocks/s, Layers=['yolov8n/normalizatiBias Correction:   1%| | 1/73 [00:16<19:58, 16.64s/blocks, Layers=['yolov8n/norBias Correction:   1%| | 1/73 [00:16<19:58, 16.64s/blocks, Layers=['yolov8n/conBias Correction:   3%| | 2/73 [00:36<21:48, 18.43s/blocks, Layers=['yolov8n/conBias Correction:   3%| | 2/73 [00:36<21:48, 18.43s/blocks, Layers=['yolov8n/conBias Correction:   4%| | 3/73 [00:53<20:53, 17.90s/blocks, Layers=['yolov8n/conBias Correction:   4%| | 3/73 [00:53<20:53, 17.90s/blocks, Layers=['yolov8n/conBias Correction:   5%| | 4/73 [01:02<16:41, 14.51s/blocks, Layers=['yolov8n/conBias Correction:   5%| | 4/73 [01:03<16:41, 14.51s/blocks, Layers=['yolov8n/conBias Correction:   7%| | 5/73 [01:12<14:23, 12.69s/blocks, Layers=['yolov8n/conBias Correction:   7%| | 5/73 [01:12<14:23, 12.69s/blocks, Layers=['yolov8n/conBias Correction:   8%| | 6/73 [01:19<12:06, 10.85s/blocks, Layers=['yolov8n/conBias Correction:   8%| | 6/73 [01:19<12:06, 10.85s/blocks, Layers=['yolov8n/conBias Correction:  10%| | 7/73 [01:27<10:43,  9.76s/blocks, Layers=['yolov8n/conBias Correction:  10%| | 7/73 [01:27<10:43,  9.76s/blocks, Layers=['yolov8n/conBias Correction:  11%| | 8/73 [01:44<13:15, 12.24s/blocks, Layers=['yolov8n/conBias Correction:  11%| | 8/73 [01:44<13:15, 12.24s/blocks, Layers=['yolov8n/conBias Correction:  12%| | 9/73 [01:58<13:26, 12.61s/blocks, Layers=['yolov8n/conBias Correction:  12%| | 9/73 [01:58<13:26, 12.61s/blocks, Layers=['yolov8n/conBias Correction:  14%|▏| 10/73 [02:04<11:04, 10.54s/blocks, Layers=['yolov8n/coBias Correction:  14%|▏| 10/73 [02:04<11:04, 10.54s/blocks, Layers=['yolov8n/coBias Correction:  15%|▏| 11/73 [02:10<09:36,  9.30s/blocks, Layers=['yolov8n/coBias Correction:  15%|▏| 11/73 [02:10<09:36,  9.30s/blocks, Layers=['yolov8n/coBias Correction:  16%|▏| 12/73 [02:15<08:06,  7.97s/blocks, Layers=['yolov8n/coBias Correction:  16%|▏| 12/73 [02:15<08:06,  7.97s/blocks, Layers=['yolov8n/coBias Correction:  18%|▏| 13/73 [02:19<06:54,  6.91s/blocks, Layers=['yolov8n/coBias Correction:  18%|▏| 13/73 [02:20<06:54,  6.91s/blocks, Layers=['yolov8n/coBias Correction:  19%|▏| 14/73 [02:26<06:40,  6.80s/blocks, Layers=['yolov8n/coBias Correction:  19%|▏| 14/73 [02:26<06:40,  6.80s/blocks, Layers=['yolov8n/coBias Correction:  21%|▏| 15/73 [02:30<05:54,  6.10s/blocks, Layers=['yolov8n/coBias Correction:  21%|▏| 15/73 [02:31<05:54,  6.10s/blocks, Layers=['yolov8n/coBias Correction:  22%|▏| 16/73 [02:44<07:49,  8.24s/blocks, Layers=['yolov8n/coBias Correction:  22%|▏| 16/73 [02:44<07:49,  8.24s/blocks, Layers=['yolov8n/coBias Correction:  23%|▏| 17/73 [02:49<06:57,  7.46s/blocks, Layers=['yolov8n/coBias Correction:  23%|▏| 17/73 [02:49<06:57,  7.46s/blocks, Layers=['yolov8n/coBias Correction:  25%|▏| 18/73 [02:52<05:37,  6.13s/blocks, Layers=['yolov8n/coBias Correction:  25%|▏| 18/73 [02:52<05:37,  6.13s/blocks, Layers=['yolov8n/coBias Correction:  26%|▎| 19/73 [02:56<04:44,  5.28s/blocks, Layers=['yolov8n/coBias Correction:  26%|▎| 19/73 [02:56<04:44,  5.28s/blocks, Layers=['yolov8n/coBias Correction:  27%|▎| 20/73 [02:58<03:51,  4.36s/blocks, Layers=['yolov8n/coBias Correction:  27%|▎| 20/73 [02:58<03:51,  4.36s/blocks, Layers=['yolov8n/coBias Correction:  29%|▎| 21/73 [03:00<03:18,  3.81s/blocks, Layers=['yolov8n/coBias Correction:  29%|▎| 21/73 [03:01<03:18,  3.81s/blocks, Layers=['yolov8n/coBias Correction:  30%|▎| 22/73 [03:05<03:21,  3.95s/blocks, Layers=['yolov8n/coBias Correction:  30%|▎| 22/73 [03:05<03:21,  3.95s/blocks, Layers=['yolov8n/coBias Correction:  32%|▎| 23/73 [03:07<02:57,  3.55s/blocks, Layers=['yolov8n/coBias Correction:  32%|▎| 23/73 [03:07<02:57,  3.55s/blocks, Layers=['yolov8n/coBias Correction:  33%|▎| 24/73 [03:16<04:09,  5.10s/blocks, Layers=['yolov8n/coBias Correction:  33%|▎| 24/73 [03:16<04:09,  5.10s/blocks, Layers=['yolov8n/coBias Correction:  34%|▎| 25/73 [03:19<03:35,  4.48s/blocks, Layers=['yolov8n/coBias Correction:  34%|▎| 25/73 [03:19<03:35,  4.48s/blocks, Layers=['yolov8n/coBias Correction:  36%|▎| 26/73 [03:21<02:54,  3.72s/blocks, Layers=['yolov8n/coBias Correction:  36%|▎| 26/73 [03:21<02:54,  3.72s/blocks, Layers=['yolov8n/coBias Correction:  37%|▎| 27/73 [03:25<02:50,  3.70s/blocks, Layers=['yolov8n/coBias Correction:  37%|▎| 27/73 [03:25<02:50,  3.70s/blocks, Layers=['yolov8n/coBias Correction:  38%|▍| 28/73 [03:26<02:19,  3.10s/blocks, Layers=['yolov8n/coBias Correction:  38%|▍| 28/73 [03:26<02:19,  3.10s/blocks, Layers=['yolov8n/coBias Correction:  40%|▍| 29/73 [03:32<02:45,  3.75s/blocks, Layers=['yolov8n/coBias Correction:  40%|▍| 29/73 [03:32<02:45,  3.75s/blocks, Layers=['yolov8n/coBias Correction:  41%|▍| 30/73 [03:37<03:00,  4.19s/blocks, Layers=['yolov8n/coBias Correction:  41%|▍| 30/73 [03:37<03:00,  4.19s/blocks, Layers=['yolov8n/coBias Correction:  42%|▍| 31/73 [03:39<02:32,  3.63s/blocks, Layers=['yolov8n/coBias Correction:  42%|▍| 31/73 [03:39<02:32,  3.63s/blocks, Layers=['yolov8n/coBias Correction:  44%|▍| 32/73 [03:54<04:46,  6.99s/blocks, Layers=['yolov8n/coBias Correction:  44%|▍| 32/73 [03:54<04:46,  6.99s/blocks, Layers=['yolov8n/coBias Correction:  45%|▍| 33/73 [03:59<04:14,  6.35s/blocks, Layers=['yolov8n/coBias Correction:  45%|▍| 33/73 [03:59<04:14,  6.35s/blocks, Layers=['yolov8n/coBias Correction:  47%|▍| 34/73 [04:04<03:54,  6.00s/blocks, Layers=['yolov8n/coBias Correction:  47%|▍| 34/73 [04:04<03:54,  6.00s/blocks, Layers=['yolov8n/coBias Correction:  48%|▍| 35/73 [04:07<03:11,  5.04s/blocks, Layers=['yolov8n/coBias Correction:  48%|▍| 35/73 [04:07<03:11,  5.04s/blocks, Layers=['yolov8n/coBias Correction:  49%|▍| 36/73 [04:09<02:38,  4.29s/blocks, Layers=['yolov8n/coBias Correction:  49%|▍| 36/73 [04:09<02:38,  4.29s/blocks, Layers=['yolov8n/coBias Correction:  51%|▌| 37/73 [04:16<02:59,  4.99s/blocks, Layers=['yolov8n/coBias Correction:  51%|▌| 37/73 [04:16<02:59,  4.99s/blocks, Layers=['yolov8n/coBias Correction:  52%|▌| 38/73 [04:24<03:28,  5.97s/blocks, Layers=['yolov8n/coBias Correction:  52%|▌| 38/73 [04:24<03:28,  5.97s/blocks, Layers=['yolov8n/coBias Correction:  53%|▌| 39/73 [04:33<03:48,  6.73s/blocks, Layers=['yolov8n/coBias Correction:  53%|▌| 39/73 [04:33<03:48,  6.73s/blocks, Layers=['yolov8n/coBias Correction:  55%|▌| 40/73 [04:51<05:33, 10.12s/blocks, Layers=['yolov8n/coBias Correction:  55%|▌| 40/73 [04:51<05:33, 10.12s/blocks, Layers=['yolov8n/coBias Correction:  56%|▌| 41/73 [04:55<04:30,  8.44s/blocks, Layers=['yolov8n/coBias Correction:  56%|▌| 41/73 [04:55<04:30,  8.44s/blocks, Layers=['yolov8n/coBias Correction:  58%|▌| 42/73 [05:06<04:41,  9.09s/blocks, Layers=['yolov8n/coBias Correction:  58%|▌| 42/73 [05:06<04:41,  9.09s/blocks, Layers=['yolov8n/coBias Correction:  59%|▌| 43/73 [05:11<03:56,  7.89s/blocks, Layers=['yolov8n/coBias Correction:  59%|▌| 43/73 [05:11<03:56,  7.89s/blocks, Layers=['yolov8n/coBias Correction:  60%|▌| 44/73 [05:18<03:43,  7.71s/blocks, Layers=['yolov8n/coBias Correction:  60%|▌| 44/73 [05:18<03:43,  7.71s/blocks, Layers=['yolov8n/coBias Correction:  62%|▌| 45/73 [05:26<03:34,  7.66s/blocks, Layers=['yolov8n/coBias Correction:  62%|▌| 45/73 [05:26<03:34,  7.66s/blocks, Layers=['yolov8n/coBias Correction:  63%|▋| 46/73 [05:33<03:26,  7.63s/blocks, Layers=['yolov8n/coBias Correction:  63%|▋| 46/73 [05:34<03:26,  7.63s/blocks, Layers=['yolov8n/coBias Correction:  64%|▋| 47/73 [05:41<03:17,  7.59s/blocks, Layers=['yolov8n/coBias Correction:  64%|▋| 47/73 [05:41<03:17,  7.59s/blocks, Layers=['yolov8n/coBias Correction:  66%|▋| 48/73 [05:48<03:09,  7.59s/blocks, Layers=['yolov8n/coBias Correction:  66%|▋| 48/73 [05:49<03:09,  7.59s/blocks, Layers=['yolov8n/coBias Correction:  67%|▋| 49/73 [05:53<02:41,  6.72s/blocks, Layers=['yolov8n/coBias Correction:  67%|▋| 49/73 [05:53<02:41,  6.72s/blocks, Layers=['yolov8n/coBias Correction:  68%|▋| 50/73 [05:58<02:20,  6.13s/blocks, Layers=['yolov8n/coBias Correction:  68%|▋| 50/73 [05:58<02:20,  6.13s/blocks, Layers=['yolov8n/coBias Correction:  70%|▋| 51/73 [06:03<02:10,  5.92s/blocks, Layers=['yolov8n/coBias Correction:  70%|▋| 51/73 [06:03<02:10,  5.92s/blocks, Layers=['yolov8n/coBias Correction:  71%|▋| 52/73 [06:06<01:42,  4.87s/blocks, Layers=['yolov8n/coBias Correction:  71%|▋| 52/73 [06:06<01:42,  4.87s/blocks, Layers=['yolov8n/coBias Correction:  73%|▋| 53/73 [06:08<01:23,  4.16s/blocks, Layers=['yolov8n/coBias Correction:  73%|▋| 53/73 [06:08<01:23,  4.16s/blocks, Layers=['yolov8n/coBias Correction:  74%|▋| 54/73 [06:15<01:33,  4.91s/blocks, Layers=['yolov8n/coBias Correction:  74%|▋| 54/73 [06:15<01:33,  4.91s/blocks, Layers=['yolov8n/coBias Correction:  75%|▊| 55/73 [06:17<01:15,  4.21s/blocks, Layers=['yolov8n/coBias Correction:  75%|▊| 55/73 [06:18<01:15,  4.21s/blocks, Layers=['yolov8n/coBias Correction:  77%|▊| 56/73 [06:20<01:05,  3.84s/blocks, Layers=['yolov8n/coBias Correction:  77%|▊| 56/73 [06:21<01:05,  3.84s/blocks, Layers=['yolov8n/coBias Correction:  78%|▊| 57/73 [06:24<00:58,  3.68s/blocks, Layers=['yolov8n/coBias Correction:  78%|▊| 57/73 [06:24<00:58,  3.68s/blocks, Layers=['yolov8n/coBias Correction:  79%|▊| 58/73 [06:26<00:50,  3.36s/blocks, Layers=['yolov8n/coBias Correction:  79%|▊| 58/73 [06:27<00:50,  3.36s/blocks, Layers=['yolov8n/coBias Correction:  81%|▊| 59/73 [06:29<00:43,  3.14s/blocks, Layers=['yolov8n/coBias Correction:  81%|▊| 59/73 [06:29<00:43,  3.14s/blocks, Layers=['yolov8n/coBias Correction:  82%|▊| 60/73 [06:32<00:38,  2.99s/blocks, Layers=['yolov8n/coBias Correction:  82%|▊| 60/73 [06:32<00:38,  2.99s/blocks, Layers=['yolov8n/coBias Correction:  84%|▊| 61/73 [06:34<00:33,  2.75s/blocks, Layers=['yolov8n/coBias Correction:  84%|▊| 61/73 [06:34<00:33,  2.75s/blocks, Layers=['yolov8n/coBias Correction:  85%|▊| 62/73 [06:37<00:30,  2.78s/blocks, Layers=['yolov8n/coBias Correction:  85%|▊| 62/73 [06:37<00:30,  2.78s/blocks, Layers=['yolov8n/coBias Correction:  86%|▊| 63/73 [06:40<00:29,  2.94s/blocks, Layers=['yolov8n/coBias Correction:  86%|▊| 63/73 [06:40<00:29,  2.94s/blocks, Layers=['yolov8n/coBias Correction:  88%|▉| 64/73 [06:42<00:23,  2.57s/blocks, Layers=['yolov8n/coBias Correction:  88%|▉| 64/73 [06:42<00:23,  2.57s/blocks, Layers=['yolov8n/coBias Correction:  89%|▉| 65/73 [06:44<00:18,  2.34s/blocks, Layers=['yolov8n/coBias Correction:  89%|▉| 65/73 [06:44<00:18,  2.34s/blocks, Layers=['yolov8n/coBias Correction:  90%|▉| 66/73 [06:49<00:22,  3.25s/blocks, Layers=['yolov8n/coBias Correction:  90%|▉| 66/73 [06:49<00:22,  3.25s/blocks, Layers=['yolov8n/coBias Correction:  92%|▉| 67/73 [06:51<00:17,  2.86s/blocks, Layers=['yolov8n/coBias Correction:  92%|▉| 67/73 [06:51<00:17,  2.86s/blocks, Layers=['yolov8n/coBias Correction:  93%|▉| 68/73 [06:53<00:13,  2.63s/blocks, Layers=['yolov8n/coBias Correction:  93%|▉| 68/73 [06:53<00:13,  2.63s/blocks, Layers=['yolov8n/coBias Correction:  95%|▉| 69/73 [06:55<00:10,  2.55s/blocks, Layers=['yolov8n/coBias Correction:  95%|▉| 69/73 [06:55<00:10,  2.55s/blocks, Layers=['yolov8n/coBias Correction:  96%|▉| 70/73 [06:57<00:07,  2.34s/blocks, Layers=['yolov8n/coBias Correction:  96%|▉| 70/73 [06:57<00:07,  2.34s/blocks, Layers=['yolov8n/coBias Correction:  97%|▉| 71/73 [07:21<00:17,  8.69s/blocks, Layers=['yolov8n/coBias Correction:  97%|▉| 71/73 [07:21<00:17,  8.69s/blocks, Layers=['yolov8n/coBias Correction:  99%|▉| 72/73 [07:22<00:06,  6.58s/blocks, Layers=['yolov8n/coBias Correction:  99%|▉| 72/73 [07:22<00:06,  6.58s/blocks, Layers=['yolov8n/poBias Correction: 100%|█| 73/73 [07:30<00:00,  6.79s/blocks, Layers=['yolov8n/poBias Correction: 100%|█| 73/73 [07:30<00:00,  6.17s/blocks, Layers=['yolov8n/po
+[info] Model Optimization Algorithm Bias Correction is done (completion time is 00:07:37.24)
+[info] Adaround skipped
+[info] Quantization-Aware Fine-Tuning skipped
+[info] Starting Layer Noise Analysis
+Full Quant Analysis:   0%|                       | 0/2 [00:00<?, ?iterations/s]Full Quant Analysis:  50%|███████▌       | 1/2 [00:34<00:34, 34.53s/iterations]Full Quant Analysis: 100%|███████████████| 2/2 [00:34<00:00, 14.45s/iterations]Full Quant Analysis: 100%|███████████████| 2/2 [00:34<00:00, 14.45s/iterations]Full Quant Analysis: 100%|███████████████| 2/2 [00:34<00:00, 17.46s/iterations]
+[info] Model Optimization Algorithm Layer Noise Analysis is done (completion time is 00:00:36.71)
+[info] Model Optimization is done
+[info] Saved HAR to: /home/jovyan/nas-data/football_detector/yolov8n.har
+[info] Loading model script commands to yolov8n from hailo_cfg/yolov8n.alls
+[info] To achieve optimal performance, set the compiler_optimization_level to "max" by adding performance_param(compiler_optimization_level=max) to the model script. Note that this may increase compilation time.
+[info] Loading network parameters
+[info] Starting Hailo allocation and compilation flow
+[info] Adding an output layer after conv41
+[info] Adding an output layer after conv42
+[info] Adding an output layer after conv52
+[info] Adding an output layer after conv53
+[info] Adding an output layer after conv62
+[info] Adding an output layer after conv63
+[info] Building optimization options for network layers...
+[info] Successfully built optimization options - 1s 679ms
+[info] Trying to compile the network in a single context
+[info] Using Single-context flow
+[info] Resources optimization params: max_control_utilization=75%, max_compute_utilization=75%, max_compute_16bit_utilization=75%, max_memory_utilization (weights)=75%, max_input_aligner_utilization=75%, max_apu_utilization=75%
+[info] Validating layers feasibility
+[info] output_from_conv41_to_yolov8_nms_postprocess: Pass
+[info] output_from_conv42_to_yolov8_nms_postprocess: Pass
+[info] output_from_conv52_to_yolov8_nms_postprocess: Pass
+[info] output_from_conv53_to_yolov8_nms_postprocess: Pass
+[info] output_from_conv62_to_yolov8_nms_postprocess: Pass
+[info] output_from_conv63_to_yolov8_nms_postprocess: Pass
+[info] input_layer1: Pass
+[info] normalization1: Pass
+[info] conv_feature_splitter1_1: Pass
+[info] conv6: Pass
+[info] conv1: Pass
+[info] conv2: Pass
+[info] conv_feature_splitter1_2: Pass
+[info] conv_feature_splitter2_2: Pass
+[info] conv_feature_splitter2_1: Pass
+[info] conv5: Pass
+[info] conv10: Pass
+[info] conv7: Pass
+[info] conv11: Pass
+[info] conv13: Pass
+[info] conv4: Pass
+[info] conv12: Pass
+[info] conv9: Pass
+[info] ew_add2: Pass
+[info] conv_feature_splitter3_2: Pass
+[info] ew_add3: Pass
+[info] conv_feature_splitter3_1: Pass
+[info] conv14: Pass
+[info] ew_add4: Pass
+[info] ew_add1: Pass
+[info] concat1: Pass
+[info] conv16: Pass
+[info] concat2: Pass
+[info] conv18: Pass
+[info] conv17: Pass
+[info] ew_add5: Pass
+[info] conv19: Pass
+[info] conv20: Pass
+[info] conv_feature_splitter4_2: Pass
+[info] conv_feature_splitter4_1: Pass
+[info] concat3: Pass
+[info] conv21: Pass
+[info] conv23: Pass
+[info] conv24: Pass
+[info] concat4: Pass
+[info] ew_add6: Pass
+[info] maxpool2: Pass
+[info] conv25: Pass
+[info] conv26: Pass
+[info] maxpool3: Pass
+[info] maxpool1: Pass
+[info] resize1: Pass
+[info] conv29: Pass
+[info] conv_feature_splitter5_2: Pass
+[info] conv27: Pass
+[info] concat6: Pass
+[info] concat5: Pass
+[info] conv_feature_splitter5_1: Pass
+[info] conv30: Pass
+[info] conv31: Pass
+[info] concat7: Pass
+[info] concat8: Pass
+[info] resize2: Pass
+[info] conv_feature_splitter6_2: Pass
+[info] conv34: Pass
+[info] conv_feature_splitter6_1: Pass
+[info] concat9: Pass
+[info] conv35: Pass
+[info] conv33: Pass
+[info] conv36: Pass
+[info] conv_feature_splitter7_2: Pass
+[info] conv_feature_splitter7_1: Pass
+[info] conv46: Pass
+[info] concat10: Pass
+[info] concat12: Pass
+[info] concat11: Pass
+[info] conv45: Pass
+[info] conv47: Pass
+[info] conv56: Pass
+[info] conv44: Pass
+[info] conv_feature_splitter8_1: Pass
+[info] concat13: Pass
+[info] conv_feature_splitter8_2: Pass
+[info] conv57: Pass
+[info] conv55: Pass
+[info] conv63: Pass
+[info] conv58: Pass
+[info] conv60: Pass
+[info] conv62: Pass
+[info] conv59: Pass
+[info] conv61: Pass
+[info] conv48: Pass
+[info] conv50: Pass
+[info] conv49: Pass
+[info] conv52: Pass
+[info] conv38: Pass
+[info] conv37: Pass
+[info] conv40: Pass
+[info] conv39: Pass
+[info] conv51: Pass
+[info] conv53: Pass
+[info] conv41: Pass
+[info] conv42: Pass
+[info] Layers feasibility validated successfully
+[info] Running resources allocation (mapping) flow, time per context: 59m 59s
+
+
+[info] Context:0/0 Iteration 0: Mapping prepost...          
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1                                                                                                  
+ worker2                                                                                                  
+ worker3                                                                                                  
+
+  00:00
+[info] Context:0/0 Iteration 0: Trying parallel splits...   
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0                                                                                                  
+ worker1                                                                                                  
+ worker2                                                                                                  
+ worker3                                                                                                  
+
+  00:00
+[info] Context:0/0 Iteration 0: Trying parallel splits...   
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0                                                                                                  
+ worker1                                                                                                  
+ worker2  *          *          *          *          *          *          *          *          V       
+ worker3                                                                                                  
+
+  00:00
+[info] Context:0/0 Iteration 0: Trying parallel splits...   
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0                                                                                                  
+ worker1  *          *          *          *          *          *          *          *          V       
+ worker2  *          *          *          *          *          *          *          *          V       
+ worker3                                                                                                  
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  *          *          *          *          *          *          *          *          V       
+ worker2  *          *          *          *          *          *          *          *          V       
+ worker3                                                                                                  
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  *          *          *          *          *          *          *          *          V       
+ worker2  *          *          *          *          *          *          *          *          V       
+ worker3                                                                                                  
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  *          *          *          *          *          *          *          V          V       
+ worker2  *          *          *          *          *          *          *          *          V       
+ worker3                                                                                                  
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          *          V          V          V          V          V       
+ worker2  *          *          *          *          *          *          *          *          V       
+ worker3                                                                                                  
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  *          *          *          *          *          *          *          *          V       
+ worker3                                                                                                  
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  *          *          *          *          *          *          *          *          V       
+ worker3                                                                                                  
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  *          *          *          *          *          *          *          *          V       
+ worker3                                                                                                  
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  *          *          *          *          *          *          *          *          V       
+ worker3                                                                                                  
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  *          *          *          *          *          *          *          *          V       
+ worker3                                                                                                  
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  *          *          *          *          *          *          *          *          V       
+ worker3                                                                                                  
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          *          *          *          *          *          *          V          V       
+ worker3                                                                                                  
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          V          *          V          *          V          V          V          V       
+ worker3                                                                                                  
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          V          V          V          *          V          V          V          V       
+ worker3                                                                                                  
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          V          V          V          *          V          V          V          V       
+ worker3  *          *          *          *          *          *          *          *          V       
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          V          V          V          *          V          V          V          V       
+ worker3  *          *          *          *          *          *          *          *          V       
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          V          V          V          *          V          V          V          V       
+ worker3  *          *          *          *          *          *          *          *          V       
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          V          V          V          V          V          V          V          V       
+ worker3  *          *          *          *          *          *          *          *          V       
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          V          V          V          V          V          V          V          V       
+ worker3  *          *          *          *          *          *          *          *          V       
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          V          V          V          V          V          V          V          V       
+ worker3  *          *          *          *          *          *          *          *          V       
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          V          V          V          V          V          V          V          V       
+ worker3  *          *          *          *          *          *          *          *          V       
+
+  00:00
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          V          V          V          V          V          V          V          V       
+ worker3  *          *          *          *          *          *          *          *          V       
+
+  00:01
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          V          V          V          V          V          V          V          V       
+ worker3  *          *          *          V          *          *          *          *          V       
+
+  00:01
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          V          V          V          V          V          V          V          V       
+ worker3  *          V          V          V          *          V          V          V          V       
+
+  00:01
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          V          V          V          V          V          V          V          V       
+ worker3  *          V          V          V          V          V          V          V          V       
+
+  00:01
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          V          V          V          V          V          V          V          V       
+ worker3  *          V          V          V          V          V          V          V          V       
+
+  00:01
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          V          V          V          V          V          V          V          V       
+ worker3  *          V          V          V          V          V          V          V          V       
+
+  00:01
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          V          V          V          V          V          V          V          V       
+ worker3  *          V          V          V          V          V          V          V          V       
+
+  00:01
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          V          V          V          V          V          V          V          V       
+ worker3  V          V          V          V          V          V          V          V          V       
+
+  00:01
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          V          V          V          V          V          V          V          V       
+ worker3  V          V          V          V          V          V          V          V          V       
+
+  00:01
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1  V          V          V          V          V          V          V          V          V       
+ worker2  V          V          V          V          V          V          V          V          V       
+ worker3  V          V          V          V          V          V          V          V          V       
+
+  00:02
+
+[info] Iterations: 4
+Reverts on cluster mapping: 0
+Reverts on inter-cluster connectivity: 1
+Reverts on pre-mapping validation: 0
+Reverts on split failed: 0
+[info] +-----------+---------------------+---------------------+--------------------+
+[info] | Cluster   | Control Utilization | Compute Utilization | Memory Utilization |
+[info] +-----------+---------------------+---------------------+--------------------+
+[info] | cluster_0 | 68.8%               | 45.3%               | 19.5%              |
+[info] | cluster_1 | 100%                | 43.8%               | 35.2%              |
+[info] | cluster_2 | 75%                 | 43.8%               | 37.5%              |
+[info] | cluster_3 | 100%                | 79.7%               | 20.3%              |
+[info] | cluster_4 | 81.3%               | 37.5%               | 21.9%              |
+[info] | cluster_5 | 81.3%               | 51.6%               | 23.4%              |
+[info] | cluster_6 | 43.8%               | 15.6%               | 39.8%              |
+[info] | cluster_7 | 50%                 | 28.1%               | 23.4%              |
+[info] +-----------+---------------------+---------------------+--------------------+
+[info] | Total     | 75%                 | 43.2%               | 27.6%              |
+[info] +-----------+---------------------+---------------------+--------------------+
+[info] Successful Mapping (allocation time: 11s)
+[info] Compiling kernels of yolov8n_context_0...
+[info] Bandwidth of model inputs: 9.375 Mbps, outputs: 4.16565 Mbps (for a single frame)
+[info] Bandwidth of DDR buffers: 0.0 Mbps (for a single frame)
+[info] Bandwidth of inter context tensors: 0.0 Mbps (for a single frame)
+[info] Building HEF...
+[info] Successful Compilation (compilation time: 5s)
+[info] Saved HAR to: /home/jovyan/nas-data/football_detector/yolov8n.har
+[36m<Hailo Model Zoo INFO> HEF file written to yolov8n.hef[0m

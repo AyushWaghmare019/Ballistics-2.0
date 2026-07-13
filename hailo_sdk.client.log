@@ -1,0 +1,64 @@
+2026-07-12 07:39:27,185 - INFO - parser.py:158 - Translation started on ONNX model yolov8n
+2026-07-12 07:39:27,326 - INFO - parser.py:193 - Restored ONNX model yolov8n (completion time: 00:00:00.14)
+2026-07-12 07:39:27,469 - INFO - parser.py:216 - Extracted ONNXRuntime meta-data for Hailo model (completion time: 00:00:00.28)
+2026-07-12 07:39:27,881 - INFO - parser.py:274 - Simplified ONNX model for a parsing retry attempt (completion time: 00:00:00.70)
+2026-07-12 07:39:28,081 - INFO - parser_cli.py:247 - According to recommendations, retrying parsing with end node names: ['/model.22/Concat', '/model.22/Sigmoid'].
+2026-07-12 07:39:28,081 - INFO - parser.py:158 - Translation started on ONNX model yolov8n
+2026-07-12 07:39:28,099 - INFO - parser.py:193 - Restored ONNX model yolov8n (completion time: 00:00:00.02)
+2026-07-12 07:39:28,205 - INFO - parser.py:216 - Extracted ONNXRuntime meta-data for Hailo model (completion time: 00:00:00.12)
+2026-07-12 07:39:28,593 - INFO - parser.py:366 - Start nodes mapped from original model: 'images': 'yolov8n/input_layer1'.
+2026-07-12 07:39:28,593 - INFO - parser.py:367 - End nodes mapped from original model: '/model.22/Concat', '/model.22/Sigmoid'.
+2026-07-12 07:39:28,635 - INFO - parser.py:288 - Translation completed on ONNX model yolov8n (completion time: 00:00:00.55)
+2026-07-12 07:39:29,212 - INFO - client_runner.py:1881 - Saved HAR to: /home/jovyan/nas-data/football_detector/yolov8n.har
+2026-07-12 07:39:29,516 - INFO - client_runner.py:501 - Loading model script commands to yolov8n from /local/workspace/hailo_model_zoo/hailo_model_zoo/cfg/alls/generic/yolov8n.alls
+2026-07-12 07:42:01,290 - INFO - parser.py:158 - Translation started on ONNX model yolov8n
+2026-07-12 07:42:01,431 - INFO - parser.py:193 - Restored ONNX model yolov8n (completion time: 00:00:00.14)
+2026-07-12 07:42:01,565 - INFO - parser.py:216 - Extracted ONNXRuntime meta-data for Hailo model (completion time: 00:00:00.28)
+2026-07-12 07:42:02,009 - INFO - parser.py:274 - Simplified ONNX model for a parsing retry attempt (completion time: 00:00:00.72)
+2026-07-12 07:42:02,210 - INFO - parser_cli.py:247 - According to recommendations, retrying parsing with end node names: ['/model.22/Concat', '/model.22/Sigmoid'].
+2026-07-12 07:42:02,211 - INFO - parser.py:158 - Translation started on ONNX model yolov8n
+2026-07-12 07:42:02,230 - INFO - parser.py:193 - Restored ONNX model yolov8n (completion time: 00:00:00.02)
+2026-07-12 07:42:02,344 - INFO - parser.py:216 - Extracted ONNXRuntime meta-data for Hailo model (completion time: 00:00:00.13)
+2026-07-12 07:42:02,930 - INFO - parser.py:366 - Start nodes mapped from original model: 'images': 'yolov8n/input_layer1'.
+2026-07-12 07:42:02,931 - INFO - parser.py:367 - End nodes mapped from original model: '/model.22/Concat', '/model.22/Sigmoid'.
+2026-07-12 07:42:02,972 - INFO - parser.py:288 - Translation completed on ONNX model yolov8n (completion time: 00:00:00.76)
+2026-07-12 07:42:03,547 - INFO - client_runner.py:1881 - Saved HAR to: /home/jovyan/nas-data/football_detector/yolov8n.har
+2026-07-12 07:42:03,844 - INFO - client_runner.py:501 - Loading model script commands to yolov8n from hailo_cfg/yolov8n.alls
+2026-07-12 07:52:08,720 - INFO - parser.py:158 - Translation started on ONNX model yolov8n
+2026-07-12 07:52:08,862 - INFO - parser.py:193 - Restored ONNX model yolov8n (completion time: 00:00:00.14)
+2026-07-12 07:52:09,015 - INFO - parser.py:216 - Extracted ONNXRuntime meta-data for Hailo model (completion time: 00:00:00.30)
+2026-07-12 07:52:09,392 - INFO - parser.py:366 - Start nodes mapped from original model: 'images': 'yolov8n/input_layer1'.
+2026-07-12 07:52:09,392 - INFO - parser.py:367 - End nodes mapped from original model: '/model.22/cv2.0/cv2.0.2/Conv', '/model.22/cv3.0/cv3.0.2/Conv', '/model.22/cv2.1/cv2.1.2/Conv', '/model.22/cv3.1/cv3.1.2/Conv', '/model.22/cv2.2/cv2.2.2/Conv', '/model.22/cv3.2/cv3.2.2/Conv'.
+2026-07-12 07:52:09,433 - INFO - parser.py:288 - Translation completed on ONNX model yolov8n (completion time: 00:00:00.71)
+2026-07-12 07:52:10,192 - INFO - client_runner.py:1881 - Saved HAR to: /home/jovyan/nas-data/football_detector/yolov8n.har
+2026-07-12 07:52:10,480 - INFO - client_runner.py:501 - Loading model script commands to yolov8n from hailo_cfg/yolov8n.alls
+2026-07-12 07:52:10,799 - INFO - calib_set_generator.py:130 - Found model with 3 input channels, using real RGB images for calibration instead of sampling random data.
+2026-07-12 07:52:10,918 - IMPORTANT - sdk_backend.py:1133 - Starting Model Optimization
+2026-07-12 07:52:11,923 - WARNING - mo_config.py:168 - Reducing optimization level to 1 (the accuracy won't be optimized and compression won't be used) because there's less data than the recommended amount (1024)
+2026-07-12 07:52:11,923 - INFO - mo_script_parser.py:91 - Model received quantization params from the hn
+2026-07-12 07:52:14,607 - INFO - algorithm_base.py:149 - MatmulDecompose skipped
+2026-07-12 07:52:14,689 - INFO - algorithm_base.py:152 - Starting Mixed Precision
+2026-07-12 07:52:15,128 - INFO - algorithm_base.py:168 - Model Optimization Algorithm Mixed Precision is done (completion time is 00:00:00.44)
+2026-07-12 07:52:15,240 - INFO - algorithm_base.py:149 - LayerNorm Decomposition skipped
+2026-07-12 07:52:15,481 - INFO - algorithm_base.py:152 - Starting Statistics Collector
+2026-07-12 07:52:15,484 - INFO - stats_collection.py:89 - Using dataset with 64 entries for calibration
+2026-07-12 07:52:26,472 - INFO - algorithm_base.py:168 - Model Optimization Algorithm Statistics Collector is done (completion time is 00:00:10.99)
+2026-07-12 07:52:26,936 - INFO - algorithm_base.py:152 - Starting Fix zp_comp Encoding
+2026-07-12 07:52:26,936 - INFO - algorithm_base.py:168 - Model Optimization Algorithm Fix zp_comp Encoding is done (completion time is 00:00:00.00)
+2026-07-12 07:52:26,936 - INFO - algorithm_base.py:149 - Matmul Equalization skipped
+2026-07-12 07:52:26,937 - INFO - algorithm_base.py:152 - Starting MatmulDecomposeFix
+2026-07-12 07:52:26,937 - INFO - algorithm_base.py:168 - Model Optimization Algorithm MatmulDecomposeFix is done (completion time is 00:00:00.00)
+2026-07-12 07:52:33,098 - INFO - algorithm_base.py:149 - Finetune encoding skipped
+2026-07-12 07:52:33,103 - INFO - algorithm_base.py:152 - Starting Bias Correction
+2026-07-12 07:52:33,305 - INFO - block_by_block.py:325 - The algorithm Bias Correction will use up to 1.15 GB of storage space
+2026-07-12 07:52:33,305 - INFO - bias_correction_v2.py:66 - Using dataset with 64 entries for Bias Correction
+2026-07-12 08:00:10,547 - INFO - algorithm_base.py:168 - Model Optimization Algorithm Bias Correction is done (completion time is 00:07:37.24)
+2026-07-12 08:00:10,789 - INFO - algorithm_base.py:149 - Adaround skipped
+2026-07-12 08:00:10,803 - INFO - algorithm_base.py:149 - Quantization-Aware Fine-Tuning skipped
+2026-07-12 08:00:15,840 - INFO - algorithm_base.py:152 - Starting Layer Noise Analysis
+2026-07-12 08:00:52,552 - INFO - algorithm_base.py:168 - Model Optimization Algorithm Layer Noise Analysis is done (completion time is 00:00:36.71)
+2026-07-12 08:00:56,563 - IMPORTANT - sdk_backend.py:1145 - Model Optimization is done
+2026-07-12 08:00:57,492 - INFO - client_runner.py:1881 - Saved HAR to: /home/jovyan/nas-data/football_detector/yolov8n.har
+2026-07-12 08:00:57,495 - INFO - client_runner.py:501 - Loading model script commands to yolov8n from hailo_cfg/yolov8n.alls
+2026-07-12 08:00:57,539 - INFO - hailo_tools_runner.py:510 - To achieve optimal performance, set the compiler_optimization_level to "max" by adding performance_param(compiler_optimization_level=max) to the model script. Note that this may increase compilation time.
+2026-07-12 08:01:17,621 - INFO - client_runner.py:1881 - Saved HAR to: /home/jovyan/nas-data/football_detector/yolov8n.har

@@ -1,0 +1,7 @@
+path: /home/jovyan/nas-data/football_detector/dataset
+train: /home/jovyan/nas-data/football_detector/dataset/train/images
+val: /home/jovyan/nas-data/football_detector/dataset/valid/images
+test: /home/jovyan/nas-data/football_detector/dataset/test/images
+nc: 1
+names:
+- football

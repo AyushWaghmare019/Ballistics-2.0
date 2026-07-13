@@ -1,0 +1,21 @@
+{
+  "source": "/home/jovyan/nas-data/football_detector/weights/yolov8n_960.pt",
+  "imgsz": 256,
+  "exports": {
+    "onnx_fp32": {
+      "path": "/home/jovyan/nas-data/football_detector/models/yolov8n_960_stm32256/yolov8n_960_stm32256_onnx_fp32.onnx",
+      "export_time_s": 0.5,
+      "size_mb": 12.1
+    },
+    "onnx_fp16": {
+      "path": "/home/jovyan/nas-data/football_detector/models/yolov8n_960_stm32256/yolov8n_960_stm32256_onnx_fp16.onnx",
+      "export_time_s": 0.4,
+      "size_mb": 6.09
+    },
+    "onnx_int8": {
+      "path": "/home/jovyan/nas-data/football_detector/models/yolov8n_960_stm32256/yolov8n_960_stm32256_onnx_int8.onnx",
+      "export_time_s": 3.7,
+      "size_mb": 3.38
+    }
+  }
+}

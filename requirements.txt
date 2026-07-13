@@ -1,0 +1,16 @@
+ultralytics>=8.3.0
+torch>=2.1.0
+torchvision
+opencv-python
+numpy
+pandas
+matplotlib
+tqdm
+pyyaml
+tabulate
+onnx>=1.15.0
+onnxruntime
+onnxslim
+# TFLite export path (ultralytics pulls what it needs; tensorflow required)
+tensorflow>=2.13.0
+# optional: tensorrt (skip on non-NVIDIA machines)

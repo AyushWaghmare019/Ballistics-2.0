@@ -1,0 +1,17 @@
+dataset/
+weights/
+outputs/
+quantization/
+test_videos/
+finetune_frames/
+
+*.pt
+*.onnx
+*.har
+*.hef
+*.avi
+*.mp4
+*.engine
+
+__pycache__/
+*.pyc

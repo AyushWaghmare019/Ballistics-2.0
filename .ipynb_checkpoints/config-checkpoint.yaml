@@ -1,0 +1,94 @@
+# =====================================================================
+# football_detector — central pipeline configuration
+# One file drives the ENTIRE loop: prepare -> train -> eval -> export
+# -> quantize -> benchmark -> recommend.  Run: python run_pipeline.py
+# =====================================================================
+
+project_name: football_detector
+seed: 42
+
+dataset:
+  root: dataset                # contains train/ valid/ test/
+  data_yaml: data.yaml         # generated automatically
+  class_name: football         # everything is merged into class 0
+
+# ---- models to train (YOLO family only, no L/X) ----
+models:
+  - yolov8n.pt
+  - yolov8s.pt
+
+# optional newer-generation comparison (set include_yolo11: true to add)
+include_yolo11: false
+yolo11_models:
+  - yolo11n.pt
+  - yolo11s.pt
+
+# ---- image sizes to compare ----
+image_sizes: [640, 768, 960]
+# size used for STM32-oriented final export (small input = low RAM/power)
+stm32_export_size: 256
+
+train:
+  epochs: 300
+  patience: 30               # early stopping
+  batch: -1                  # auto batch
+  cos_lr: true
+  optimizer: auto
+  lr0: 0.01
+  lrf: 0.01
+  warmup_epochs: 3
+  close_mosaic: 15
+  # ---- augmentation (drone / small-object oriented) ----
+  mosaic: 1.0
+  mixup: 0.15
+  copy_paste: 0.3            # small-object augmentation
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 10.0              # rotation (drone yaw)
+  translate: 0.15
+  scale: 0.6                 # random scaling (altitude variation)
+  shear: 2.0
+  perspective: 0.0005        # drone perspective distortion
+  fliplr: 0.5
+  flipud: 0.1                # aerial footage can be flipped vertically
+  erasing: 0.2
+  # motion blur / noise / brightness handled by ultralytics albumentations
+  # hook (blur, CLAHE, ToGray) + hsv_v above.
+
+# ---- hyperparameter tuning (optional, expensive) ----
+tune:
+  enabled: false
+  iterations: 30
+  epochs_per_iter: 40
+
+# ---- quantization / export variants compared per model ----
+quantizations: [fp32, fp16, int8]
+export_formats: [pt, onnx, tflite]   # tensorrt optional, auto-skipped if unavailable
+
+eval:
+  conf: 0.25
+  iou: 0.6
+  latency_runs: 200          # timed inference runs for FPS/latency
+  device: null               # null = auto
+
+tracking:
+  tracker: bytetrack.yaml    # lightest stable tracker (see README comparison)
+  max_gap: 8                # frames to keep predicting a lost ball
+  ema_alpha: 0.65            # bounding-box smoothing factor
+  trail_length: 32
+  conf: 0.12
+  iou: 0.5
+
+paths:
+  weights: weights
+  outputs: outputs
+  runs: outputs/runs
+  benchmarks: outputs/benchmarks
+  exports: models
+
+# ---- video inference stage (pipeline stage 8) ----
+video:
+  source: null                 # e.g. ../aerial_detector/drone (2).mp4 ; stage skipped if null/missing
+  output: outputs/videos/output.mp4
+  weights: null                # null = benchmark winner (falls back to yolov8n smallest size)

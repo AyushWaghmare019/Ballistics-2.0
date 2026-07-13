@@ -1,0 +1,3 @@
+2026-07-12 07:39:22,084 - INFO - nvidia_smi_gpu_selector.py:39 - No GPU chosen, Selected GPU 0
+2026-07-12 07:41:57,951 - INFO - nvidia_smi_gpu_selector.py:39 - No GPU chosen, Selected GPU 0
+2026-07-12 07:52:05,360 - INFO - nvidia_smi_gpu_selector.py:39 - No GPU chosen, Selected GPU 0
